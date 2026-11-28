@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>SONMEX AI — Intelligence for everyone</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="logo">S</div><h1>SONMEX <span>AI</span></h1>
+    <p class="muted">Your intelligence. One conversation away.</p>
+    <div class="auth-tabs"><button class="active" data-tab="login">Sign in</button><button data-tab="register">Create account</button></div>
+    <form id="authForm">
+      <label id="nameLabel" class="hidden">Name</label><input id="authName" class="hidden" autocomplete="name" placeholder="Your name">
+      <label>Email</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+      <label>Password</label><input id="authPassword" type="password" required minlength="10" autocomplete="current-password" placeholder="At least 10 characters">
+      <button class="primary full" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <div class="or">OR</div><div id="googleButton"></div><p id="authError" class="error"></p>
+    <small class="muted legal">By continuing, you agree to use SONMEX AI responsibly.</small>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><div class="logo small-logo">S</div><div><b>SONMEX <span>AI</span></b><small>COMMUNITY EDITION</small></div><button id="closeSidebar" class="icon-btn mobile-only">×</button></div>
+    <button id="newChat" class="primary new-chat">＋ New chat</button>
+    <div class="section-label">WORKSPACE</div><button class="nav active">◈ <span>AI Assistant</span></button>
+    <button id="adminNav" class="nav hidden">⚙ <span>Admin dashboard</span></button>
+    <div class="section-label history-label">YOUR CONVERSATIONS</div><div id="history" class="history"></div>
+    <div class="profile"><div class="avatar" id="avatar">U</div><div class="profile-text"><b id="profileName">User</b><small id="profileEmail"></small></div><button id="logout" class="icon-btn" title="Sign out">↪</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menu" class="icon-btn mobile-only">☰</button><div>SONMEX AI <span class="muted">/ Assistant</span></div><div class="online"><i></i> SYSTEM ONLINE</div></header>
+    <section id="chat" class="chat">
+      <div id="welcome" class="welcome"><div class="hero-logo">S</div><p class="eyebrow">INTELLIGENCE FOR EVERYONE</p><h2>What can I help you <span>discover?</span></h2><p class="muted">Ask questions, explore ideas, or upload an image.</p>
+        <div class="suggestions"><button data-prompt="Explain how artificial intelligence works.">✦ <b>Learn something</b><small>Explore a new topic</small></button><button data-prompt="Help me write a Python program.">⌘ <b>Write code</b><small>Build something useful</small></button><button data-prompt="Help me brainstorm a technology project.">◇ <b>Brainstorm</b><small>Turn ideas into plans</small></button><button id="visionSuggestion">▧ <b>Analyze an image</b><small>Understand visual content</small></button></div>
+      </div><div id="messages" class="messages"></div>
+    </section>
+    <footer class="composer-wrap"><div id="preview"></div><div class="composer"><button id="attach" class="icon-btn" title="Attach image">＋</button><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><textarea id="prompt" rows="1" placeholder="Message SONMEX AI..."></textarea><button id="send" class="send">↑</button></div><div class="footnote"><span>AI can make mistakes. Check important information.</span><span id="usage"></span></div></footer>
+  </main>
+</div>
+<div id="adminPanel" class="admin-panel hidden">
+  <header class="topbar"><button id="backChat" class="icon-btn">←</button><b>SONMEX AI / ADMIN</b><button id="adminLogout" class="icon-btn">↪</button></header>
+  <div class="admin-content"><h2>Admin dashboard</h2><p class="muted">Community overview and account management.</p><div id="stats" class="stats"></div><h3>Users</h3><div class="table-wrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody id="users"></tbody></table></div></div>
+</div>
+<script src="/app.js"></script>
+</body></html>
